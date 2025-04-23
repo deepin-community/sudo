@@ -21,3 +21,4 @@ amd64-ibt.diff
 0021-An-error-from-a-sudoers-backend-s-getdefs-function-i.patch
 0022-Prevent-potential-double-free-in-DSO-based-intercept.patch
 0023-Work-around-an-incompatibility-introduced-in-libsss_.patch
+developer-mode-verify.patch
