@@ -12,3 +12,4 @@ amd64-ibt.diff
 0012-Remove-TZ-from-sudo-s-working-environment-without-mo.patch
 0013-Copy-envp-submit_envp-instead-of-replacing-the-envir.patch
 developer-mode-verify.patch
+CVE-2026-150135.patch
