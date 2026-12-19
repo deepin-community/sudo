@@ -1,3 +1,11 @@
+sudo (1.9.16p2-3+deb13u5deepin2) unstable; urgency=medium
+
+  * fix(cve): CVE-2026-150135 (high) - sudo_logsrvd: Don't set closure-
+    >evlog in store_alert_local()   Upstream: https://github.com/sudo-
+    project/sudo/commit/7d1eeddb41c0fea2ecd9500f35965fa09e8defa3
+
+ -- deepin-ci-robot <packages@deepin.org>  Sun, 20 Dec 2026 04:09:26 +0800
+
 sudo (1.9.16p2-3+deb13u5deepin1) unstable; urgency=medium
 
   * add develper mode verify message.
