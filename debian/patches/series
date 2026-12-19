@@ -13,3 +13,4 @@ amd64-ibt.diff
 0013-Copy-envp-submit_envp-instead-of-replacing-the-envir.patch
 developer-mode-verify.patch
 CVE-2026-150135.patch
+CVE-2026-149763.patch
