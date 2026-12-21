@@ -13,6 +13,12 @@ sudo (1.9.16p2-3+deb13u5deepin2) unstable; urgency=medium
     DSO-based intercept in an error path.   Upstream:
     https://github.com/sudo-
     project/sudo/commit/508b5673d73d3caece10ccc3ab46297e34337763
+  * fix(cve): CVE-2026-155918 (high) - sudo_sss_getdefs: Only treat
+    ENOENT and ECONNREFUSED as non-fatal   Upstream:
+    https://github.com/sudo-
+    project/sudo/commit/202323bcec3d0b150a24e0f50873ffc98e55ee74,https:/
+    /github.com/sudo-
+    project/sudo/commit/f18a2a7479d03cb101b9850ac7cec35c42ac3a3b
 
  -- deepin-ci-robot <packages@deepin.org>  Sun, 20 Dec 2026 04:09:26 +0800
 
