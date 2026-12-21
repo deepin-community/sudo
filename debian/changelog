@@ -9,6 +9,10 @@ sudo (1.9.16p2-3+deb13u5deepin2) unstable; urgency=medium
     project/sudo/commit/63745aa5fbdaf808525c088ec314e5075508c1f3,https:/
     /github.com/sudo-
     project/sudo/commit/8ca2fba5d7a6db539987452c6c8a0bca13b182db
+  * fix(cve): CVE-2026-155025 (high) - Prevent potential double free in
+    DSO-based intercept in an error path.   Upstream:
+    https://github.com/sudo-
+    project/sudo/commit/508b5673d73d3caece10ccc3ab46297e34337763
 
  -- deepin-ci-robot <packages@deepin.org>  Sun, 20 Dec 2026 04:09:26 +0800
 
