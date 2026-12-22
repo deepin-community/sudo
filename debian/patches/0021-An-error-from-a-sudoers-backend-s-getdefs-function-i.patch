@@ -1,50 +1,18 @@
-Description: CVE-2026-155918 (high) - sudo 1.8.6 至 1.9.17p2 存在本地提权漏洞：sudo_sss_getdefs() 将 SSSD cn=defaults 查询失败一律视为非致命错误，攻击者可冻结 sudo 进程（cgroup v2 freezer）直至 sssd_sudo 断开连接，从而使站点级 Defaults 设置（如 runas_default）失效并以 root 身份执行命令。
-Author: Todd C. Miller <Todd.Miller@sudo.ws>
-Origin: https://github.com/sudo-project/sudo/commit/202323bcec3d0b150a24e0f50873ffc98e55ee74,https://github.com/sudo-project/sudo/commit/f18a2a7479d03cb101b9850ac7cec35c42ac3a3b
-Bug: https://security-tracker.debian.org/tracker/CVE-2026-155918
-Last-Update: 2026-12-17
+From: "Todd C. Miller" <Todd.Miller@sudo.ws>
+Date: Fri, 18 Dec 2026 10:40:56 -0700
+Subject: An error from a sudoers backend's getdefs() function is now fatal.
+
+A parse error when applying the defaults is still non-fatal.
+This only affects the LDAP and SSSD sudoers backends and will
+catch a communication error when connecting to the server.
+
+Reported-by: 0xbbuddha
 ---
-diff --git a/plugins/sudoers/sssd.c b/plugins/sudoers/sssd.c
-index d9733d0..435ce2e 100644
---- a/plugins/sudoers/sssd.c
-+++ b/plugins/sudoers/sssd.c
-@@ -507,7 +507,8 @@ sudo_sss_result_get(const struct sudo_nss *nss, struct passwd *pw)
- 	sudo_warnx(U_("%s: %s"), __func__, U_("unable to allocate memory"));
- 	FALLTHROUGH;
-     default:
--	sudo_debug_printf(SUDO_DEBUG_ERROR, "handle->fn_send_recv: rc=%d", rc);
-+	sudo_debug_printf(SUDO_DEBUG_ERROR,
-+	    "handle->fn_send_recv: rc=%d, sss_error=%u", rc, sss_error);
- 	debug_return_ptr(NULL);
-     }
- 
-@@ -763,15 +764,18 @@ sudo_sss_getdefs(struct sudoers_context *ctx, const struct sudo_nss *nss)
- 	break;
-     case ENOMEM:
- 	sudo_warnx(U_("%s: %s"), __func__, U_("unable to allocate memory"));
--	debug_return_int(-1);
-+	FALLTHROUGH;
-     default:
--	/*
--	 * Unable to connect to the sudo SSSD connector.
--	 * SSSD may not be configured for sudo, treat as non-fatal.
--	 */
- 	sudo_debug_printf(SUDO_DEBUG_ERROR,
- 	    "handle->fn_send_recv_defaults: rc=%d, sss_error=%u", rc, sss_error);
--	debug_return_int(0);
-+	if (rc == ENOENT || rc == ECONNREFUSED) {
-+	    /*
-+	     * Unable to connect to the sudo SSSD connector.
-+	     * SSSD may not be configured for sudo, treat as non-fatal.
-+	     */
-+	    debug_return_int(0);
-+	}
-+	debug_return_int(-1);
-     }
- 
-     switch (sss_error) {
+ plugins/sudoers/sudoers.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
 diff --git a/plugins/sudoers/sudoers.c b/plugins/sudoers/sudoers.c
-index fecd279..6823948 100644
+index b74d637..de2ad21 100644
 --- a/plugins/sudoers/sudoers.c
 +++ b/plugins/sudoers/sudoers.c
 @@ -161,11 +161,11 @@ sudoers_reinit_defaults(struct sudoers_context *ctx)
@@ -92,7 +60,7 @@ index fecd279..6823948 100644
      }
      if (sources == 0) {
  	/* Display an extra warning if there are multiple sudoers sources. */
-@@ -1235,7 +1235,7 @@ set_cmnd(struct sudoers_context *ctx)
+@@ -1263,7 +1263,7 @@ set_cmnd(struct sudoers_context *ctx)
      }
  
      TAILQ_FOREACH(nss, snl, entries) {
