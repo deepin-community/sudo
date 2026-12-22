@@ -1,32 +1,34 @@
-sudo (1.9.16p2-3+deb13u5deepin2) unstable; urgency=medium
+sudo (1.9.16p2-3+deb13u8) trixie-security; urgency=medium
 
-  * fix(cve): CVE-2026-150135 (high) - sudo_logsrvd: Don't set closure-
-    >evlog in store_alert_local()   Upstream: https://github.com/sudo-
-    project/sudo/commit/7d1eeddb41c0fea2ecd9500f35965fa09e8defa3
-  * fix(cve): CVE-2026-149763 (high) - sudo_logsrvd: fix NULL
-    dereference on restart when log_exit enabled   Upstream:
-    https://github.com/sudo-
-    project/sudo/commit/63745aa5fbdaf808525c088ec314e5075508c1f3,https:/
-    /github.com/sudo-
-    project/sudo/commit/8ca2fba5d7a6db539987452c6c8a0bca13b182db
-  * fix(cve): CVE-2026-155025 (high) - Prevent potential double free in
-    DSO-based intercept in an error path.   Upstream:
-    https://github.com/sudo-
-    project/sudo/commit/508b5673d73d3caece10ccc3ab46297e34337763
-  * fix(cve): CVE-2026-155918 (high) - sudo_sss_getdefs: Only treat
-    ENOENT and ECONNREFUSED as non-fatal   Upstream:
-    https://github.com/sudo-
-    project/sudo/commit/202323bcec3d0b150a24e0f50873ffc98e55ee74,https:/
-    /github.com/sudo-
-    project/sudo/commit/f18a2a7479d03cb101b9850ac7cec35c42ac3a3b
+  * add upstream patch fixing CVE-2026-155025
+  * this is the first version to actually reach the archive with
+    the fixes for
+    * CVE-2026-149763
+    * CVE-2026-150135
+    * CVE-2026-155918
+    * the sudoedit .. vulnerability fix that doesn't have a CVE number
 
- -- deepin-ci-robot <packages@deepin.org>  Sun, 20 Dec 2026 04:09:26 +0800
+ -- Marc Haber <mh+debian-packages@zugschlus.de>  Mon, 21 Dec 2026 13:24:42 +0100
 
-sudo (1.9.16p2-3+deb13u5deepin1) unstable; urgency=medium
+sudo (1.9.16p2-3+deb13u7) trixie-security; urgency=medium
 
-  * add develper mode verify message.
+  * add upstream patches to stop sudoedit with ..
+    Thanks to Todd C. Miller
+  * add upstream patch to fix CVE-2026-149763.
+    Thanks to Todd C. Miller
+  * apply upstream patch to fix CVE-2026-150135
+    Thanks to Todd C. Miller
+  * apply upstream patch addressing CVE-2026-155918
 
- -- Tianyu Chen <sweetyfish@deepin.org>  Fri, 27 Nov 2026 16:45:08 +0800
+ -- Marc Haber <mh+debian-packages@zugschlus.de>  Sat, 19 Dec 2026 14:19:17 +0100
+
+sudo (1.9.16p2-3+deb13u6) trixie; urgency=medium
+
+  * add autopkgtest to test sudo with empty environment
+  * add upstream patch: always copy envp, even when it is empty.
+    Thanks to Michael Kriese (Closes: #1154725)
+
+ -- Marc Haber <mh+debian-packages@zugschlus.de>  Wed, 25 Nov 2026 07:26:49 +0100
 
 sudo (1.9.16p2-3+deb13u5) trixie; urgency=medium
 

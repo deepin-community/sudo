@@ -1,9 +1,19 @@
-Description: CVE-2026-155025 (high) - On non-Linux systems, a DSO is used to implement intercept mode. If a command does not complete the InterceptHello exchange on the intercept fd, the intercept closure is freed twice when intercept_connection_close() follows the ptrace-based cleanup path instead of the DSO-based one.
-Author: Todd C. Miller <Todd.Miller@sudo.ws>
-Origin: https://github.com/sudo-project/sudo/commit/508b5673d73d3caece10ccc3ab46297e34337763
-Bug: https://github.com/deepin-community/sudo/pull/13
-Last-Update: 2026-12-22
+From: "Todd C. Miller" <Todd.Miller@sudo.ws>
+Date: Tue, 15 Dec 2026 20:27:37 -0700
+Subject: Prevent potential double free in DSO-based intercept in an error
+ path.
+
+On non-Linux systems, a DSO is used to implement intercept mode.
+If a command does not complete the InterceptHello exchange on the
+intercept fd, the intercept closure is freed twice when
+intercept_connection_close() follows the ptrace-based cleanup path
+instead of the DSO-based one.
+
+Reported-by: Ronny "rnocx" Nordstrand, 0xbbuddha
 ---
+ src/exec_intercept.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
 diff --git a/src/exec_intercept.c b/src/exec_intercept.c
 index 005b7ed..6797f7d 100644
 --- a/src/exec_intercept.c
