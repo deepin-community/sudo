@@ -1,8 +1,13 @@
-sudo (1.9.16p2-3+deb13u8deepin1) unstable; urgency=medium
+sudo (1.9.16p2-3+deb13u9) trixie-security; urgency=medium
 
-  * Add develper mode verify message.
+  * This is a regression update fixing an issue introduced by
+    1.9.16p2-3+deb13u7 - sudo failing with libsss-sudo installed
+    but sssd not running.
+  * Add upstream patch to Work around an libsss_sudo.so issue.
+    Thanks to Aram Akhavan and Todd C. Miller (Closes: #1158704)
+  * add debian/tests/05-sudo-sssd to test sssd function and failures.
 
- -- Tianyu Chen <sweetyfish@deepin.org>  Tue, 22 Dec 2026 13:34:09 +0800
+ -- Marc Haber <mh+debian-packages@zugschlus.de>  Wed, 23 Dec 2026 06:44:24 +0100
 
 sudo (1.9.16p2-3+deb13u8) trixie-security; urgency=medium
 
